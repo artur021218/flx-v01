@@ -1,0 +1,721 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model User {
+  id               String            @id @default(uuid())
+  email            String            @unique
+  passwordHash     String
+  firstName        String?
+  lastName         String?
+  birthday         DateTime?         @map("birthday") @db.Date
+  gender           String?           @map("gender")
+  isActive         Boolean           @default(true)
+  isEmailVerified  Boolean           @default(false)
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+  learningState    LearningState?
+  lessonProgress   LessonProgress[]
+  profile          Profile?
+  refreshTokens     RefreshToken[]
+  sessions          Session[]
+  activitySessions  ActivitySession[]
+  activityCompletions ActivityCompletion[]
+
+  @@map("fl_user")
+}
+
+model Course {
+  id String @id @default(uuid())
+
+  code String @unique
+
+  languageId String
+
+  level String
+
+  version Int @default(1)
+
+  title String
+
+  description String?
+
+  isDefault Boolean @default(false)
+
+  isPublished Boolean @default(false)
+
+  createdAt DateTime @default(now())
+
+  updatedAt DateTime @updatedAt
+
+  language Language @relation(fields: [languageId], references: [id])
+
+  units Unit[]
+
+  profiles Profile[]
+
+  @@unique([languageId, level, version])
+  @@map("fl_course")
+}
+
+model Unit {
+  id          String   @id @default(uuid())
+  courseId    String
+  number      Int
+  title       String
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  lessons     Lesson[]
+  course      Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@unique([courseId, number])
+  @@map("fl_unit")
+}
+
+model Lesson {
+  id               String             @id @default(uuid())
+  unitId           String
+  number           Int
+  title            String
+  description      String?
+  estimatedMinutes Int                @default(10)
+  isPublished      Boolean            @default(false)
+  createdAt        DateTime           @default(now())
+  updatedAt        DateTime           @updatedAt
+  assessments      LessonAssessment[]
+  dialogues        Dialogue[]
+  exercises        Exercise[]
+  grammar          Grammar[]
+  grammarRules     GrammarRule[]
+  unit             Unit               @relation(fields: [unitId], references: [id], onDelete: Cascade)
+  lessonProgress   LessonProgress[]
+  vocabulary       Vocabulary[]
+  activities       Activity[]
+
+  @@unique([unitId, number])
+  @@map("fl_lesson")
+}
+
+model Session {
+  id              String         @id @default(uuid())
+  userId          String
+  deviceId        String?
+  deviceName      String?
+  deviceType      String?
+  platform        String?
+  operatingSystem String?
+  browser         String?
+  appVersion      String?
+  ipAddress       String?
+  country         String?
+  region          String?
+  city            String?
+  lastSeenAt      DateTime       @default(now())
+  revokedAt       DateTime?
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+  refreshTokens   RefreshToken[]
+  user            User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([deviceId])
+  @@map("fl_session")
+}
+
+model RefreshToken {
+  id        String    @id @default(uuid())
+  tokenHash String    @unique
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+  userId    String
+  sessionId String
+  session   Session   @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([sessionId])
+  @@map("fl_refresh_token")
+}
+
+model Profile {
+  userId String @id @map("user_id")
+
+  firstName String? @map("first_name")
+
+  lastName String? @map("last_name")
+
+  avatarUrl String? @map("avatar_url")
+
+  language String @default("pt-PT")
+
+  nativeLanguage String? @map("native_language")
+
+  nativeVariant String? @map("native_variant")
+
+  targetLanguage String? @map("target_language")
+
+  targetVariant String? @map("target_variant")
+
+  goal String? @map("goal")
+
+  dailyMinutes Int? @map("daily_minutes")
+
+  proficiencyLevel String? @map("proficiency_level")
+
+  interests Json? @db.JsonB
+
+  avatarBackgroundColor String? @map("avatar_background_color")
+
+  country String? @map("country")
+
+  timeZone String? @map("time_zone")
+
+  onboardingCompleted Boolean @default(false) @map("onboarding_completed")
+
+  currentCourseId String? @map("current_course_id")
+
+  createdAt DateTime @default(now()) @map("created_at")
+
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  currentCourse Course? @relation(fields: [currentCourseId], references: [id], onDelete: SetNull)
+
+  learningProfile LearningProfile?
+
+  preferences Preferences?
+
+  @@index([onboardingCompleted])
+  @@index([language])
+  @@map("fl_profile")
+}
+
+model Language {
+  id         String   @id @default(uuid())
+  code       String   @unique
+  name       String
+  nativeName String
+  isActive   Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  courses Course[]
+
+  variants LanguageVariant[]
+
+  @@map("fl_language")
+}
+
+model LanguageVariant {
+  id         String   @id @default(uuid())
+  languageId String   @map("language_id")
+  code       String
+  name       String
+  nativeName String?  @map("native_name")
+  isActive   Boolean  @default(true) @map("is_active")
+  isDefault  Boolean  @default(false) @map("is_default")
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  language Language @relation(fields: [languageId], references: [id], onDelete: Cascade)
+
+  @@unique([languageId, code])
+  @@map("fl_language_variant")
+}
+
+model LearningProfile {
+  userId String @id @map("user_id")
+
+  learningStyle String? @map("learning_style")
+
+  interactionStyle String? @map("interaction_style")
+
+  difficultyPreference String? @default("balanced") @map("difficulty_preference")
+
+  feedbackStyle String? @map("feedback_style")
+
+  communicationStyle String? @map("communication_style")
+
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  profile Profile @relation(fields: [userId], references: [userId], onDelete: Cascade)
+
+  @@map("fl_learning_profile")
+}
+
+model Preferences {
+  userId String @id @map("user_id")
+
+  notificationsEnabled Boolean @default(true) @map("notifications_enabled")
+
+  theme String @default("system") @map("theme")
+
+  voiceSpeed Float @default(1.0) @map("voice_speed")
+
+  microphoneEnabled Boolean @default(true) @map("microphone_enabled")
+
+  speakerEnabled Boolean @default(true) @map("speaker_enabled")
+
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  profile Profile @relation(fields: [userId], references: [userId], onDelete: Cascade)
+
+  @@map("fl_preferences")
+}
+
+model LearningState {
+  id     String @id @default(uuid())
+  userId String @unique
+
+  currentUnitNumber   Int @default(1)
+  currentLessonNumber Int @default(1)
+
+  xp               Int @default(0)
+  streak           Int @default(0)
+  completedLessons Int @default(0)
+
+  lastLessonAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("fl_learning_state")
+}
+
+model Dialogue {
+  id               String            @id @default(uuid())
+  lessonId         String
+  title            String
+  description      String?
+  order            Int
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+  estimatedMinutes Int               @default(3)
+  scenario         DialogueScenario?
+  lesson           Lesson            @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  lines            DialogueLine[]
+
+  @@unique([lessonId, order])
+  @@map("fl_dialogue")
+}
+
+model DialogueLine {
+  id          String      @id @default(uuid())
+  dialogueId  String
+  order       Int
+  text        String
+  translation String?
+  createdAt   DateTime    @default(now())
+  audioUrl    String?
+  notes       String?
+  phonetic    String?
+  speaker     SpeakerRole
+  dialogue    Dialogue    @relation(fields: [dialogueId], references: [id], onDelete: Cascade)
+
+  @@unique([dialogueId, order])
+  @@map("fl_dialogue_line")
+}
+
+model Grammar {
+  id          String  @id @default(uuid())
+  lessonId    String
+  title       String
+  explanation String
+  order       Int
+  example     String?
+  summary     String?
+  lesson      Lesson  @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@unique([lessonId, order])
+  @@map("fl_grammar")
+}
+
+model Exercise {
+  id          String           @id @default(uuid())
+  lessonId    String
+  order       Int              @default(0)
+  createdAt   DateTime         @default(now())
+  instruction String?
+  question    String
+  updatedAt   DateTime         @updatedAt
+  type        String
+  difficulty  Int              @default(1)
+  lesson      Lesson           @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  options     ExerciseOption[]
+
+  @@index([lessonId])
+  @@map("fl_exercise")
+}
+
+model Vocabulary {
+  id           String           @id @default(uuid())
+  lessonId     String
+  word         String
+  translation  String
+  order        Int
+  example      String?
+  phonetic     String?
+  createdAt    DateTime         @default(now())
+  difficulty   DifficultyLevel?
+  partOfSpeech PartOfSpeech?
+  updatedAt    DateTime         @updatedAt
+  lesson       Lesson           @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@unique([lessonId, order])
+  @@map("fl_vocabulary")
+}
+
+model GrammarRule {
+  id          String   @id @default(uuid())
+  lessonId    String
+  title       String
+  explanation String
+  structure   String?
+  example     String?
+  order       Int
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  lesson      Lesson   @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@unique([lessonId, order])
+  @@map("fl_grammar_rule")
+}
+
+model ExerciseOption {
+  id         String   @id @default(uuid())
+  exerciseId String
+  text       String
+  isCorrect  Boolean  @default(false)
+  order      Int      @default(0)
+  createdAt  DateTime @default(now())
+  exercise   Exercise @relation(fields: [exerciseId], references: [id], onDelete: Cascade)
+
+  @@unique([exerciseId, order])
+  @@index([exerciseId])
+  @@map("fl_exercise_option")
+}
+
+model LessonAssessment {
+  id               String   @id @default(uuid())
+  lessonId         String
+  title            String
+  passingScore     Int      @default(70)
+  description      String?
+  maxAttempts      Int      @default(3)
+  createdAt        DateTime @default(now())
+  published        Boolean  @default(false)
+  timeLimitSeconds Int?
+  updatedAt        DateTime @updatedAt
+  lesson           Lesson   @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@index([lessonId])
+  @@map("fl_assessment")
+}
+
+model LessonProgress {
+  id              String       @id @default(uuid())
+  userId          String
+  lessonId        String
+  status          LessonStatus @default(NOT_STARTED)
+  progress        Int          @default(0)
+  currentDialogue Int?
+  currentExercise Int?
+  startedAt       DateTime?
+  completedAt     DateTime?
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+  user            User         @relation(fields: [userId], references: [id])
+  lesson          Lesson       @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, lessonId])
+  @@index([userId])
+  @@index([lessonId])
+  @@map("fl_lesson_progress")
+}
+
+enum LessonStatus {
+  NOT_STARTED
+  IN_PROGRESS
+  COMPLETED
+}
+
+enum ExerciseType {
+  MULTIPLE_CHOICE
+  FILL_BLANK
+  TRUE_FALSE
+  MATCHING
+  ORDERING
+  WRITING
+  SPEAKING
+  LISTENING
+}
+
+enum DifficultyLevel {
+  EASY
+  MEDIUM
+  HARD
+}
+
+enum SpeakerRole {
+  TEACHER
+  STUDENT
+  RECEPTIONIST
+  WAITER
+  CUSTOMER
+  CASHIER
+  FRIEND
+  POLICE_OFFICER
+  DOCTOR
+  NURSE
+  HOTEL_GUEST
+  FLIGHT_ATTENDANT
+  IMMIGRATION_OFFICER
+  SHOP_ASSISTANT
+  NARRATOR
+}
+
+enum DialogueScenario {
+  GREETINGS
+  INTRODUCTION
+  FAMILY
+  FRIENDS
+  SCHOOL
+  OFFICE
+  HOTEL
+  RESTAURANT
+  SHOPPING
+  SUPERMARKET
+  AIRPORT
+  TRAVEL
+  TAXI
+  BUS
+  TRAIN
+  PHONE_CALL
+  DOCTOR
+  EMERGENCY
+}
+
+model Activity {
+  id               String   @id @default(uuid())
+  courseId         String?
+  unitId           String?
+  lessonId         String?
+  order            Int      @default(0)
+  isRequired       Boolean  @default(true)
+  title            String
+  description      String?
+  contentDomain    String?  @map("content_domain")
+  category         String
+  difficulty       String
+  estimatedMinutes Int      @default(10)
+  thumbnail        String?
+  isActive         Boolean  @default(true)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  skills   ActivitySkill[]
+  sessions ActivitySession[]
+  topics   ActivityTopic[]
+  lesson   Lesson? @relation(fields: [lessonId], references: [id], onDelete: SetNull)
+  completions ActivityCompletion[]
+
+  @@index([category])
+  @@index([difficulty])
+  @@index([isActive])
+  @@index([lessonId])
+  @@index([lessonId, order])
+  @@unique([lessonId, order])
+  @@map("fl_activity")
+}
+
+model ActivitySkill {
+  activityId String
+  skillId    String
+  weight     Float  @default(1.0)
+
+  activity Activity @relation(fields: [activityId], references: [id], onDelete: Cascade)
+
+  @@id([activityId, skillId])
+  @@map("fl_activity_skill")
+}
+
+model ActivityTopic {
+  id               String   @id @default(uuid())
+  activityId       String
+  sequence         Int
+  title            String
+  prompt           String?
+  expectedAnswer   String?  @map("expected_answer")
+  audioUrl         String?  @map("audio_url")
+  imageUrl         String?  @map("image_url")
+  estimatedSeconds Int?     @map("estimated_seconds")
+  createdAt        DateTime @default(now())
+
+  activity Activity         @relation(fields: [activityId], references: [id], onDelete: Cascade)
+  attempts RuntimeAttempt[]
+
+  @@unique([activityId, sequence])
+  @@index([activityId, sequence])
+  @@map("fl_activity_topic")
+}
+
+model ActivitySession {
+  id              String    @id @default(uuid())
+  userId          String    @map("user_id")
+  activityId      String    @map("activity_id")
+  status          String    @default("CREATED")
+  currentTopic    Int?      @map("current_topic")
+  runtimePosition String?   @map("runtime_position")
+  lastTopic       String?   @map("last_topic")
+  startedAt       DateTime? @map("started_at")
+  finishedAt      DateTime? @map("finished_at")
+  durationSeconds Int?      @map("duration_seconds")
+  lastActiveAt    DateTime? @map("last_active_at")
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  user          User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  activity      Activity            @relation(fields: [activityId], references: [id])
+  runtimeStates RuntimeState[]
+  attempts      RuntimeAttempt[]
+  assessments   RuntimeAssessment[]
+  completions   ActivityCompletion[]
+
+  @@index([userId])
+  @@index([status])
+  @@map("fl_activity_session")
+}
+
+model ActivityCompletion {
+  id          String   @id @default(uuid())
+  userId      String   @map("user_id")
+  activityId  String   @map("activity_id")
+  sessionId   String?  @map("session_id")
+  completedAt DateTime @default(now()) @map("completed_at")
+  createdAt   DateTime @default(now())
+
+  user     User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  activity Activity          @relation(fields: [activityId], references: [id], onDelete: Cascade)
+  session  ActivitySession?  @relation(fields: [sessionId], references: [id], onDelete: SetNull)
+
+  @@unique([userId, activityId])
+  @@index([userId])
+  @@index([activityId])
+  @@index([sessionId])
+  @@map("fl_activity_completion")
+}
+
+model RuntimeAttempt {
+  id             String   @id @default(uuid())
+  sessionId      String   @map("session_id")
+  topicId        String   @map("topic_id")
+  transcript     String?
+  speechProvider String?  @map("speech_provider")
+  confidence     Float?
+  durationMs     Int?     @map("duration")
+  startedAt      DateTime? @map("started_at")
+  createdAt      DateTime @default(now())
+
+  session ActivitySession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  topic   ActivityTopic   @relation(fields: [topicId], references: [id])
+
+  @@index([sessionId])
+  @@index([topicId])
+  @@map("fl_runtime_attempt")
+}
+
+model RuntimeState {
+  sessionId       String   @id @map("session_id")
+  currentTopic    Int      @default(1)
+  position        Int      @default(0)
+  completedTopics Int      @default(0) @map("completed_topics")
+  status          String   @default("ACTIVE")
+  updatedAt       DateTime @updatedAt
+
+  session ActivitySession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  @@map("fl_runtime_state")
+}
+
+model RuntimeAssessment {
+  id                 String   @id @default(uuid())
+  sessionId          String   @map("session_id")
+  overallScore       Float?   @map("overall_score")
+  fluencyScore       Float?   @map("fluency_score")
+  pronunciationScore Float?   @map("pronunciation_score")
+  grammarScore       Float?   @map("grammar_score")
+  vocabularyScore    Float?   @map("vocabulary_score")
+  confidenceScore    Float?   @map("confidence_score")
+  createdAt          DateTime @default(now())
+
+  session  ActivitySession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  feedback Feedback?
+
+  @@unique([sessionId])
+  @@map("fl_runtime_assessment")
+}
+
+model Feedback {
+  id             String   @id @default(uuid())
+  assessmentId   String   @unique @map("assessment_id")
+  summary        String?
+  strengths      Json?    @default("[]")
+  improvements   Json?    @default("[]")
+  recommendation String?
+  createdAt      DateTime @default(now())
+
+  assessment RuntimeAssessment @relation(fields: [assessmentId], references: [id], onDelete: Cascade)
+
+  @@index([assessmentId])
+  @@map("fl_feedback")
+}
+
+model CompetencyProgress {
+  userId        String   @map("user_id")
+  competencyId  String   @map("competency_id")
+  currentScore  Float?
+  previousScore Float?   @map("previous_score")
+  updatedAt     DateTime @updatedAt
+
+  @@id([userId, competencyId])
+  @@index([userId])
+  @@map("fl_competency_progress")
+}
+
+model Recommendation {
+  id          String    @id @default(uuid())
+  userId      String    @map("user_id")
+  activityId  String?
+  priority    Int       @default(0)
+  reason      String?
+  generatedAt DateTime  @default(now()) @map("generated_at")
+  expiresAt   DateTime? @map("expires_at")
+
+  @@index([userId])
+  @@index([priority])
+  @@index([expiresAt])
+  @@map("fl_recommendation")
+}
+
+enum PartOfSpeech {
+  NOUN
+  VERB
+  ADJECTIVE
+  ADVERB
+  PRONOUN
+  PREPOSITION
+  CONJUNCTION
+  INTERJECTION
+  PHRASE
+}

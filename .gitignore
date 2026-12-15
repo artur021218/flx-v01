@@ -1,0 +1,149 @@
+# ============================================================
+# FlyLang MVP - Unified Monorepo .gitignore
+# ============================================================
+
+# ------------------------------------------------------------
+# Operating System
+# ------------------------------------------------------------
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+
+# ------------------------------------------------------------
+# IDEs / Editors
+# ------------------------------------------------------------
+.idea/
+.history/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+
+# VS Code (Ignora estados locais/pessoais, mas permite settings/extensions se necessário)
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# ------------------------------------------------------------
+# Environment & Secrets
+# ------------------------------------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.crt
+*.pfx
+
+# Android Signing Keys
+*.jks
+*.keystore
+
+# ------------------------------------------------------------
+# Logs & Temporary Files
+# ------------------------------------------------------------
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+mobile/flutter_log.txt
+
+tmp/
+temp/
+.cache/
+*.tmp
+*.temp
+*.bak
+*.old
+
+# ------------------------------------------------------------
+# Node.js / NestJS Backend
+# ------------------------------------------------------------
+node_modules/
+dist/
+build/
+.next/
+.out/
+
+# Prisma Local Databases
+prisma/dev.db
+prisma/dev.db-journal
+*.db
+*.db-journal
+
+# ------------------------------------------------------------
+# Flutter & Dart (Mobile / Web)
+# ------------------------------------------------------------
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub/
+.pub-cache/
+*.dill
+*.pub.xml
+
+# Flutter Build Artifacts & Binaries
+**/build/
+*.apk
+*.aab
+*.ipa
+
+# Android Native
+**/android/.gradle/
+**/android/local.properties
+**/android/captures/
+**/android/.cxx/
+**/android/app/build/
+
+# iOS Native
+**/ios/Pods/
+**/ios/.symlinks/
+**/ios/Flutter/Flutter.framework
+**/ios/Flutter/Flutter.podspec
+**/ios/Flutter/Generated.xcconfig
+**/ios/DerivedData/
+*.pbxuser
+*.mode1v3
+*.mode2v3
+*.storyboard.lock
+*.xccollabpos
+
+# ------------------------------------------------------------
+# Test Outputs & Coverage
+# ------------------------------------------------------------
+test_output/
+coverage/
+*.lcov
+*.html
+
+# ------------------------------------------------------------
+# Archives & Backups
+# ------------------------------------------------------------
+*.zip
+*.7z
+*.rar
+*.tar
+*.gz
+
+backup/
+backups/
+
+# ============================================================
+# DO NOT IGNORE / EXCLUSIONS (White-listing)
+# ============================================================
+# Garante que os áudios do MVP no backend fiquem versionados no Git
+!backend/audio-topics/
+!backend/audio-topics/**

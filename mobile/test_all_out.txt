@@ -1,0 +1,120 @@
+00:00 +0: loading D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/audio_lifecycle_test.dart
+00:00 +0: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/audio_lifecycle_test.dart: audio lifecycle log contract exposes every certification state label
+00:00 +1: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/audio_lifecycle_test.dart: audio lifecycle log contract serializes structured context and nullable fields
+00:00 +2: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/audio_lifecycle_test.dart: audio lifecycle log contract includes exception and stack trace in AudioError
+00:00 +3: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/audio_lifecycle_test.dart: audio lifecycle log enrichment fields (RC-002A) emits all new fields when provided
+00:00 +4: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/audio_lifecycle_test.dart: audio lifecycle log enrichment fields (RC-002A) omits optional enrichment fields when null
+00:00 +5: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/audio_lifecycle_test.dart: audio lifecycle log enrichment fields (RC-002A) generateUuidV4 returns a valid v4 UUID format
+00:00 +6: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/audio_lifecycle_test.dart: audio lifecycle log enrichment fields (RC-002A) generateUuidV4 produces unique values
+00:00 +7: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/auth_journey_test.dart: AuthNotifier – state machine initial state is initializing
+00:00 +8: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/auth_journey_test.dart: AuthNotifier – state machine checkSession → unauthenticated when no tokens
+00:00 +9: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/auth_journey_test.dart: AuthNotifier – state machine login → authenticated and tokens persisted
+00:00 +10: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/auth_journey_test.dart: AuthNotifier – state machine checkSession → authenticated when tokens exist (auto-login)
+00:00 +11: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/auth_journey_test.dart: AuthNotifier – state machine logout → unauthenticated and tokens cleared
+00:00 +12: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/auth_journey_test.dart: AuthNotifier – state machine register → auto-login → authenticated + tokens stored
+00:00 +13: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/auth_journey_test.dart: Full lifecycle: Register→Login→Persist→Rehydrate→Logout complete round-trip
+00:00 +14: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/auth_journey_test.dart: Token storage hasTokens false when empty
+00:00 +15: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/auth_journey_test.dart: Token storage hasTokens true after save
+00:00 +16: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/auth_journey_test.dart: Token storage clearTokens purges both tokens
+00:00 +17: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/auth_journey_test.dart: LoginPage widget renders email, senha and Entrar
+00:01 +18: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/auth_journey_test.dart: LoginPage widget renders email, senha and Entrar
+00:01 +19: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/auth_journey_test.dart: LoginPage widget renders email, senha and Entrar
+00:01 +20: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/auth_journey_test.dart: LoginPage widget renders email, senha and Entrar
+00:01 +20: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/core/audio/audio_player_service_test.dart: AudioPlayerService Web artifact resolution (UI-008A.4.1) dispose is a safe no-op before any player is initialized
+AudioPlayerService.dispose
+00:01 +21: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/auth_journey_test.dart: LoginPage widget renders email, senha and Entrar
+00:01 +21: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/core/audio/audio_player_service_test.dart: AudioPlayerService Web artifact resolution (UI-008A.4.1) dispose may be called multiple times without errors
+AudioPlayerService.dispose
+AudioPlayerService.dispose
+00:01 +22: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/auth_journey_test.dart: LoginPage widget renders email, senha and Entrar
+00:03 +23: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/features/runtime/presentation/widgets/student_recording_player_test.dart: renders recording info (duration + createdAt)
+00:04 +24: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/features/runtime/presentation/widgets/student_recording_player_test.dart: renders recording info (duration + createdAt)
+00:04 +25: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/features/runtime/presentation/widgets/student_recording_player_test.dart: renders recording info (duration + createdAt)
+00:04 +26: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/features/runtime/presentation/widgets/student_recording_player_test.dart: renders recording info (duration + createdAt)
+00:04 +27: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/features/runtime/presentation/widgets/student_recording_player_test.dart: renders recording info (duration + createdAt)
+00:04 +28: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/features/runtime/presentation/widgets/student_recording_player_test.dart: renders recording info (duration + createdAt)
+00:04 +29: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/features/runtime/presentation/widgets/student_recording_player_test.dart: renders recording info (duration + createdAt)
+00:04 +30: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/features/runtime/presentation/widgets/student_recording_player_test.dart: renders recording info (duration + createdAt)
+00:04 +31: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/features/runtime/screens/lesson_runtime_screen_integration_test.dart: UI-008A.4 recording integration recording UI appears initially (no TemporaryRecording yet)
+00:04 +32: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/features/runtime/screens/lesson_runtime_screen_integration_test.dart: UI-008A.4 recording integration recording UI appears initially (no TemporaryRecording yet)
+00:04 +33: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/features/runtime/screens/lesson_runtime_screen_integration_test.dart: UI-008A.4 recording integration recording UI appears initially (no TemporaryRecording yet)
+00:05 +34: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/features/runtime/screens/lesson_runtime_screen_integration_test.dart: UI-008A.4 recording integration recording UI appears initially (no TemporaryRecording yet)
+00:05 +35: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/auth_journey_test.dart: RegisterPage widget password mismatch shows validation error
+00:05 +36: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/auth_journey_test.dart: RegisterPage widget password mismatch shows validation error
+00:05 +37: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/auth_journey_test.dart: RegisterPage widget password mismatch shows validation error
+00:05 +38: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/features/runtime/screens/lesson_runtime_screen_integration_test.dart: UI-008A.4 recording integration stopping a recording shows StudentRecordingPlayer
+00:06 +39: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/features/runtime/screens/lesson_runtime_screen_integration_test.dart: UI-008A.4 recording integration stopping a recording shows StudentRecordingPlayer
+00:06 +40: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/features/runtime/screens/lesson_runtime_screen_integration_test.dart: UI-008A.4 recording integration stopping a recording shows StudentRecordingPlayer
+AudioPlayerService.loadFile(path=/tmp/flylang_speech.wav) → setUrl=false
+AudioPlayerService.dispose
+00:06 +41: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/features/runtime/screens/lesson_runtime_screen_integration_test.dart: UI-008A.4 recording integration Record Again clears the player and restores the recording UI
+AudioPlayerService.loadFile(path=/tmp/flylang_speech.wav) → setUrl=false
+AudioPlayerService.dispose
+00:07 +42: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/features/runtime/screens/lesson_runtime_screen_integration_test.dart: UI-008A.4 recording integration Delete removes the player and resets to the recording UI
+AudioPlayerService.loadFile(path=/tmp/flylang_speech.wav) → setUrl=false
+AudioPlayerService.dispose
+00:07 +43: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/features/runtime/screens/lesson_runtime_screen_integration_test.dart: UI-008A.4 recording integration completing the last topic navigates to the summary report
+00:07 +44: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/runtime_journey_test.dart: Step 1 – Auth state machine initial state is initializing
+00:08 +45: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/runtime_journey_test.dart: Step 1 – Auth state machine unauthenticated state
+00:08 +46: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/stress_runtime_test.dart: RC-002A Stress: 10-session runtime engine with full observability tracking (setUpAll)
+00:08 +46: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/runtime_journey_test.dart: Step 1 – Auth state machine authenticated state
+00:08 +47: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/stress_runtime_test.dart: RC-002A Stress: 10-session runtime engine with full observability tracking Run 1/10 – total telemetry event count is 120
+00:08 +48: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/runtime_journey_test.dart: Step 1 – Auth state machine authenticating state blocks login button
+00:08 +49: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/stress_runtime_test.dart: RC-002A Stress: 10-session runtime engine with full observability tracking Run 2/10 – all 10 sessions completed with correct entry counts
+00:08 +50: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/stress_runtime_test.dart: RC-002A Stress: 10-session runtime engine with full observability tracking Run 3/10 – every correlation_id is a valid RFC-4122 v4 UUID
+00:08 +51: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/runtime_journey_test.dart: Step 2 – Login screen renders email + password fields and submit button
+00:08 +52: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/runtime_journey_test.dart: Step 2 – Login screen renders email + password fields and submit button
+00:08 +53: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/runtime_journey_test.dart: Step 2 – Login screen renders email + password fields and submit button
+00:08 +54: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/runtime_journey_test.dart: Step 2 – Login screen renders email + password fields and submit button
+00:08 +55: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/runtime_journey_test.dart: Step 2 – Login screen renders email + password fields and submit button
+00:08 +56: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/runtime_journey_test.dart: Step 2 – Login screen renders email + password fields and submit button
+00:08 +57: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/runtime_journey_test.dart: Step 2 – Login screen renders email + password fields and submit button
+00:08 +58: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/runtime_journey_test.dart: Step 2 – Login screen renders email + password fields and submit button
+00:08 +59: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/runtime_journey_test.dart: Step 2 – Login screen renders email + password fields and submit button
+00:08 +60: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/runtime_journey_test.dart: Step 2 – Login screen renders email + password fields and submit button
+00:08 +60: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/stress_runtime_test.dart: RC-002A Stress: 10-session runtime engine with full observability tracking Telemetry audit – wall clock completes under 5 seconds
+
+[STRESS TELEMETRY REPORT]
+  Sessions     : 10/10
+  Total events : 120/120
+  Corr IDs     : 30 (3 per session × 10 sessions)
+  Wall time    : 44ms
+  Error events : 0
+  Sample (Playing):
+    {event: AudioLifecycleStateChanged, state: AudioPlaying, topic_id: stress-session-0-topic-0, audio_url: https://cdn.stress.test/stress-session-0-topic-0.mp3, timestamp: 2026-08-09T13:11:01.487559Z, duration_ms: 7, error: null, session_id: stress-session-0, lesson_id: stress-lesson-0, attempt_number: 1, platform: android, player: just_audio, correlation_id: acd823ac-6e79-4d69-a2fd-7d0c91f965f7, playback_latency_ms: 7}
+
+00:08 +61: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/runtime_journey_test.dart: Step 2 – Login screen renders email + password fields and submit button
+00:10 +62: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/widget_test.dart: Application starts and navigates to home
+00:11 +63: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/widget_test.dart: Application starts and navigates to home
+00:11 +64: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/widget_test.dart: Application starts and navigates to home
+00:11 +65: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/widget_test.dart: Application starts and navigates to home
+00:11 +66: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/widget_test.dart: Application starts and navigates to home
+00:11 +67: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/widget_test.dart: Application starts and navigates to home
+00:11 +68: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/widget_test.dart: Application starts and navigates to home
+00:11 +69: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/widget_test.dart: Application starts and navigates to home
+00:11 +70: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/widget_test.dart: Application starts and navigates to home
+00:11 +71: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/widget_test.dart: Application starts and navigates to home
+00:11 +72: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/widget_test.dart: Application starts and navigates to home
+00:11 +73: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/widget_test.dart: Application starts and navigates to home
+00:11 +74: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/widget_test.dart: Application starts and navigates to home
+00:11 +75: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/widget_test.dart: Application starts and navigates to home
+00:11 +76: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/runtime_journey_test.dart: Step 7 – Activity topics display (waitingStudent) shows topic progress in header (1 of 3)
+00:11 +77: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/runtime_journey_test.dart: Step 8 – Speech recording UI shows recording UI with stop button
+00:12 +78: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/runtime_journey_test.dart: Step 8 – Speech recording UI shows uploading spinner while submitting
+00:12 +79: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/runtime_journey_test.dart: Step 9 – RuntimeAttempt (topic finished) topicFinished shows feedback card and continue button
+00:12 +80: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/runtime_journey_test.dart: Runtime error & paused states error state shows message and retry button
+00:12 +81: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/runtime_journey_test.dart: Runtime error & paused states paused state renders scaffold
+00:12 +82: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/runtime_journey_test.dart: Step 10 – Assessment screen AssessmentState.initial status is loading
+00:12 +83: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/runtime_journey_test.dart: Step 10 – Assessment screen loaded state carries overallScore and competencies
+00:12 +84: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/runtime_journey_test.dart: Step 10 – Assessment screen shows CircularProgressIndicator while loading
+00:12 +85: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/runtime_journey_test.dart: Step 10 – Assessment screen shows score card with overallScore when loaded
+00:13 +86: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/runtime_journey_test.dart: Step 10 – Assessment screen shows error UI with retry button
+00:13 +87: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/runtime_journey_test.dart: Step 11 – startFromLesson correct API sequence creatingSession is a valid RuntimeStatus
+00:13 +88: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/runtime_journey_test.dart: Step 11 – startFromLesson correct API sequence startFromLesson → creatingSession → loadSession → sessionId set
+00:13 +89: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/runtime_journey_test.dart: Step 11 – startFromLesson correct API sequence call log confirms POST /activity-session before GET /runtime
+00:13 +90: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/runtime_journey_test.dart: Step 11 – startFromLesson correct API sequence sessionId from POST /activity-session is passed to loadSession (not lessonId)
+00:13 +91: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/runtime_journey_test.dart: Step 11 – startFromLesson correct API sequence LessonRuntimeScreen shows spinner in creatingSession state
+00:13 +92: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/runtime_journey_test.dart: Step 12 – Summary "Próxima atividade" uses /learning/current-lesson shows Próxima atividade button when loaded
+00:13 +93: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/runtime_journey_test.dart: Step 12 – Summary "Próxima atividade" uses /learning/current-lesson tapping Próxima atividade triggers startFromLesson (lesson found)
+00:14 +94: D:/apps/app_lang/anotacoes/MPV/MVP-0.1/mobile/test/runtime_journey_test.dart: Step 12 – Summary "Próxima atividade" uses /learning/current-lesson tapping Próxima atividade navigates to /home when no lesson
+00:14 +95: All tests passed!

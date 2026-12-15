@@ -1,0 +1,405 @@
+{
+  "users": [
+    {
+      "id": "5b775db7-8f0a-49b6-9b9d-acfca5d2076c",
+      "email": "test_user_896a3037@flylang.test",
+      "createdAt": "2026-08-07T09:06:43.408Z",
+      "profile": {
+        "userId": "5b775db7-8f0a-49b6-9b9d-acfca5d2076c",
+        "interests": null,
+        "goal": null,
+        "proficiencyLevel": null
+      }
+    },
+    {
+      "id": "9547f77f-4256-4c88-a353-e5e9809f8254",
+      "email": "manual_val_19c5afa5@flylang.test",
+      "createdAt": "2026-08-07T09:08:15.293Z",
+      "profile": {
+        "userId": "9547f77f-4256-4c88-a353-e5e9809f8254",
+        "interests": null,
+        "goal": null,
+        "proficiencyLevel": null
+      }
+    },
+    {
+      "id": "f91ef1d8-ccde-4608-adb9-ae08267927c6",
+      "email": "manual_val_logout_test@flylang.test",
+      "createdAt": "2026-08-07T09:08:34.275Z",
+      "profile": {
+        "userId": "f91ef1d8-ccde-4608-adb9-ae08267927c6",
+        "interests": null,
+        "goal": null,
+        "proficiencyLevel": null
+      }
+    },
+    {
+      "id": "a3f48284-e25b-40e7-bf6d-fd3a64884024",
+      "email": "logout_diag_ec6ced@flylang.test",
+      "createdAt": "2026-08-07T09:08:47.990Z",
+      "profile": {
+        "userId": "a3f48284-e25b-40e7-bf6d-fd3a64884024",
+        "interests": null,
+        "goal": null,
+        "proficiencyLevel": null
+      }
+    },
+    {
+      "id": "dda22816-e7b8-4b71-b0a1-a59db771c00b",
+      "email": "hotfix_9f804bf2@flylang.test",
+      "createdAt": "2026-08-07T09:17:22.631Z",
+      "profile": {
+        "userId": "dda22816-e7b8-4b71-b0a1-a59db771c00b",
+        "interests": null,
+        "goal": null,
+        "proficiencyLevel": null
+      }
+    },
+    {
+      "id": "ba4b24ef-4bee-4e9c-b543-017ecae0b0ad",
+      "email": "fixval_88cea7@fl.test",
+      "createdAt": "2026-08-07T09:18:06.407Z",
+      "profile": {
+        "userId": "ba4b24ef-4bee-4e9c-b543-017ecae0b0ad",
+        "interests": null,
+        "goal": null,
+        "proficiencyLevel": null
+      }
+    },
+    {
+      "id": "dd588ae2-4577-4e54-a47c-45a69faa37b2",
+      "email": "artur.tci@gmail.com",
+      "createdAt": "2026-08-07T09:40:31.488Z",
+      "profile": {
+        "userId": "dd588ae2-4577-4e54-a47c-45a69faa37b2",
+        "interests": null,
+        "goal": null,
+        "proficiencyLevel": null
+      }
+    },
+    {
+      "id": "92593f66-ebe0-4e02-a16a-de364b1780f4",
+      "email": "chrome-cert-1786106401007@test.flylang.dev",
+      "createdAt": "2026-08-07T12:40:02.887Z",
+      "profile": {
+        "userId": "92593f66-ebe0-4e02-a16a-de364b1780f4",
+        "interests": null,
+        "goal": null,
+        "proficiencyLevel": null
+      }
+    },
+    {
+      "id": "ca67ae43-ef40-41c1-b5c6-b5d7ce63015a",
+      "email": "artur2@gmail.com",
+      "createdAt": "2026-08-07T15:33:31.877Z",
+      "profile": {
+        "userId": "ca67ae43-ef40-41c1-b5c6-b5d7ce63015a",
+        "interests": null,
+        "goal": null,
+        "proficiencyLevel": null
+      }
+    },
+    {
+      "id": "33c25d04-a829-4460-9986-bbea420a2f7c",
+      "email": "artur3@gmail.com",
+      "createdAt": "2026-08-07T15:37:09.287Z",
+      "profile": {
+        "userId": "33c25d04-a829-4460-9986-bbea420a2f7c",
+        "interests": null,
+        "goal": null,
+        "proficiencyLevel": null
+      }
+    },
+    {
+      "id": "ab6000c0-9ca0-41aa-a683-e70a4e00d41f",
+      "email": "artur4@gmail.com",
+      "createdAt": "2026-08-07T15:44:46.481Z",
+      "profile": {
+        "userId": "ab6000c0-9ca0-41aa-a683-e70a4e00d41f",
+        "interests": null,
+        "goal": null,
+        "proficiencyLevel": null
+      }
+    },
+    {
+      "id": "c2fda70a-4707-4671-bdd0-75dbb67c1b13",
+      "email": "artur5@gmail.com",
+      "createdAt": "2026-08-07T15:49:02.560Z",
+      "profile": {
+        "userId": "c2fda70a-4707-4671-bdd0-75dbb67c1b13",
+        "interests": null,
+        "goal": null,
+        "proficiencyLevel": null
+      }
+    },
+    {
+      "id": "d6e70f9a-2709-48b1-820f-20eb15e01a22",
+      "email": "artur6i@gmail.com",
+      "createdAt": "2026-08-07T17:23:11.567Z",
+      "profile": {
+        "userId": "d6e70f9a-2709-48b1-820f-20eb15e01a22",
+        "interests": null,
+        "goal": null,
+        "proficiencyLevel": null
+      }
+    },
+    {
+      "id": "c5bc1359-763c-4cde-8398-2a752eadce2c",
+      "email": "artur7@gmail.com",
+      "createdAt": "2026-08-07T20:56:06.813Z",
+      "profile": {
+        "userId": "c5bc1359-763c-4cde-8398-2a752eadce2c",
+        "interests": null,
+        "goal": null,
+        "proficiencyLevel": null
+      }
+    },
+    {
+      "id": "38a76d00-eb82-4f06-8de2-399884e8c87f",
+      "email": "artur8@gmail.com",
+      "createdAt": "2026-08-09T13:49:42.208Z",
+      "profile": {
+        "userId": "38a76d00-eb82-4f06-8de2-399884e8c87f",
+        "interests": [
+          "Saúde",
+          "Ciência",
+          "Esportes"
+        ],
+        "goal": "exam",
+        "proficiencyLevel": "Avançado"
+      }
+    },
+    {
+      "id": "d9d19406-2435-4c10-8278-29a8c7b55b29",
+      "email": "artur11@gmail.com",
+      "createdAt": "2026-08-10T14:10:58.523Z",
+      "profile": {
+        "userId": "d9d19406-2435-4c10-8278-29a8c7b55b29",
+        "interests": [
+          "Tecnologia",
+          "Negócios",
+          "Viagens"
+        ],
+        "goal": "conversation",
+        "proficiencyLevel": "Intermediário"
+      }
+    },
+    {
+      "id": "357f9247-d1b4-4aab-bc08-57150bc2e2c5",
+      "email": "audit.b410.20260815132953@flylang.test",
+      "createdAt": "2026-08-15T12:29:59.117Z",
+      "profile": {
+        "userId": "357f9247-d1b4-4aab-bc08-57150bc2e2c5",
+        "interests": [
+          "Viagens",
+          "Tecnologia"
+        ],
+        "goal": "conversation",
+        "proficiencyLevel": "Iniciante"
+      }
+    },
+    {
+      "id": "9ac49e37-a374-45ba-9bae-7b698af68729",
+      "email": "audit.b430.20260815151151@flylang.test",
+      "createdAt": "2026-08-15T14:11:53.288Z",
+      "profile": {
+        "userId": "9ac49e37-a374-45ba-9bae-7b698af68729",
+        "interests": null,
+        "goal": null,
+        "proficiencyLevel": null
+      }
+    },
+    {
+      "id": "e03c7fdf-66c5-4782-8732-988eb9243cf6",
+      "email": "audit.b430raw.20260815151246@flylang.test",
+      "createdAt": "2026-08-15T14:12:49.022Z",
+      "profile": {
+        "userId": "e03c7fdf-66c5-4782-8732-988eb9243cf6",
+        "interests": null,
+        "goal": null,
+        "proficiencyLevel": null
+      }
+    },
+    {
+      "id": "4f261bd3-ac43-41eb-b594-8b04eff4bf32",
+      "email": "artur12@gmail.com",
+      "createdAt": "2026-08-16T11:07:36.501Z",
+      "profile": {
+        "userId": "4f261bd3-ac43-41eb-b594-8b04eff4bf32",
+        "interests": [
+          "Tecnologia",
+          "Viagens",
+          "Ciência"
+        ],
+        "goal": "conversation",
+        "proficiencyLevel": "Iniciante"
+      }
+    },
+    {
+      "id": "158d40ef-0314-4a82-a083-15efaa68cbdd",
+      "email": "artur15@gmail.com",
+      "createdAt": "2026-08-17T17:11:54.023Z",
+      "profile": {
+        "userId": "158d40ef-0314-4a82-a083-15efaa68cbdd",
+        "interests": [
+          "Esportes"
+        ],
+        "goal": "business",
+        "proficiencyLevel": "Iniciante"
+      }
+    },
+    {
+      "id": "fd5ed39d-59e8-41c7-bacc-55e904ca4d61",
+      "email": "artur18@gmail.com",
+      "createdAt": "2026-08-18T12:32:00.204Z",
+      "profile": {
+        "userId": "fd5ed39d-59e8-41c7-bacc-55e904ca4d61",
+        "interests": null,
+        "goal": null,
+        "proficiencyLevel": null
+      }
+    }
+  ],
+  "activities": [
+    {
+      "id": "f53c64b3-afeb-4f66-955c-3982558e92c9",
+      "title": "[SEED] Greetings Speaking Practice",
+      "category": "speaking",
+      "difficulty": "easy",
+      "estimatedMinutes": 10,
+      "isActive": true,
+      "courseId": "e37a124c-2a2e-4115-9135-6f348a4d3c75",
+      "unitId": "3537b32d-dc84-4e05-bdd7-44ed0d8c672a",
+      "lessonId": "bd6c17ab-2a4b-4eda-a648-cd1a02d8f07d",
+      "createdAt": "2026-08-06T16:51:20.770Z",
+      "topics": [
+        {
+          "id": "ab645be6-0c0f-4d73-bb8d-5ec8c5b3e6f6",
+          "sequence": 1,
+          "title": "Topic 1 – Hello"
+        },
+        {
+          "id": "29cd395d-3271-4f29-a3dc-300550d05d6c",
+          "sequence": 2,
+          "title": "Topic 2 – Goodbye"
+        }
+      ]
+    }
+  ],
+  "recs": [
+    {
+      "id": "14eb2de3-24cc-4112-89aa-11c9a1f91aeb",
+      "userId": "0315b4c7-bae1-4928-83c9-1721d9be246c",
+      "activityId": "f53c64b3-afeb-4f66-955c-3982558e92c9",
+      "priority": 2,
+      "reason": "Bom desempenho (85%). Siga para a próxima atividade da trilha.",
+      "expiresAt": "2026-08-21T21:18:40.990Z",
+      "generatedAt": "2026-08-14T21:18:41.029Z"
+    },
+    {
+      "id": "a4dd7467-88f8-4c2c-bc23-7eecb0624bfb",
+      "userId": "158d40ef-0314-4a82-a083-15efaa68cbdd",
+      "activityId": "f53c64b3-afeb-4f66-955c-3982558e92c9",
+      "priority": 3,
+      "reason": "Seu desempenho foi 43%. Refaça a atividade para reforçar Fluência.",
+      "expiresAt": "2026-08-29T12:56:57.125Z",
+      "generatedAt": "2026-08-22T12:56:57.203Z"
+    },
+    {
+      "id": "245e2d75-b816-4f1b-b291-7097014ccf61",
+      "userId": "1691f03e-f678-4ddb-a601-d254e5c6d064",
+      "activityId": "f53c64b3-afeb-4f66-955c-3982558e92c9",
+      "priority": 2,
+      "reason": "Bom desempenho (85%). Siga para a próxima atividade da trilha.",
+      "expiresAt": "2026-08-21T17:18:56.815Z",
+      "generatedAt": "2026-08-14T17:18:56.856Z"
+    },
+    {
+      "id": "7c21d757-46ca-4c59-ac9c-3a074e637a1d",
+      "userId": "45e22376-c886-47e8-9481-d04754dcaf12",
+      "activityId": "f53c64b3-afeb-4f66-955c-3982558e92c9",
+      "priority": 2,
+      "reason": "Bom desempenho (85%). Siga para a próxima atividade da trilha.",
+      "expiresAt": "2026-08-21T20:40:59.104Z",
+      "generatedAt": "2026-08-14T20:40:59.144Z"
+    },
+    {
+      "id": "21fb15a5-3220-4ca5-aa2d-f2f8c963a4c3",
+      "userId": "4f261bd3-ac43-41eb-b594-8b04eff4bf32",
+      "activityId": "f53c64b3-afeb-4f66-955c-3982558e92c9",
+      "priority": 1,
+      "reason": "Você ainda não concluiu uma atividade avaliada. Comece pela atividade inicial da trilha.",
+      "expiresAt": "2026-08-23T12:46:47.862Z",
+      "generatedAt": "2026-08-16T12:46:47.954Z"
+    },
+    {
+      "id": "cd94a192-18da-47d8-9636-20d53d089c21",
+      "userId": "58bcfe70-20c5-4ebe-b2a7-f1e449002d2a",
+      "activityId": "f53c64b3-afeb-4f66-955c-3982558e92c9",
+      "priority": 1,
+      "reason": "Você ainda não concluiu uma atividade avaliada. Comece pela atividade inicial da trilha.",
+      "expiresAt": "2026-08-21T20:39:48.732Z",
+      "generatedAt": "2026-08-14T20:39:48.811Z"
+    },
+    {
+      "id": "a925e853-ed70-40dc-82ed-1e826bb32018",
+      "userId": "73b5197d-e705-44c6-8b46-0f2d98a53715",
+      "activityId": "f53c64b3-afeb-4f66-955c-3982558e92c9",
+      "priority": 3,
+      "reason": "Seu desempenho foi 3%. Refaça a atividade para reforçar Fluência.",
+      "expiresAt": "2026-08-21T20:07:09.631Z",
+      "generatedAt": "2026-08-14T20:07:09.671Z"
+    },
+    {
+      "id": "d1c6ed32-3876-424c-a5c0-124ee7ad7504",
+      "userId": "7dbaceb6-80fa-46c4-b884-34094d50b2d3",
+      "activityId": "f53c64b3-afeb-4f66-955c-3982558e92c9",
+      "priority": 1,
+      "reason": "Você ainda não concluiu uma atividade avaliada. Comece pela atividade inicial da trilha.",
+      "expiresAt": "2026-08-21T21:18:41.443Z",
+      "generatedAt": "2026-08-14T21:18:41.484Z"
+    },
+    {
+      "id": "9cfc7990-076e-402f-9388-6ddac3fb013a",
+      "userId": "820a7098-c093-4052-9613-a0b9bcece64d",
+      "activityId": "f53c64b3-afeb-4f66-955c-3982558e92c9",
+      "priority": 1,
+      "reason": "Você ainda não concluiu uma atividade avaliada. Comece pela atividade inicial da trilha.",
+      "expiresAt": "2026-08-21T20:40:59.625Z",
+      "generatedAt": "2026-08-14T20:40:59.666Z"
+    },
+    {
+      "id": "408d0753-e3e5-46e8-8ade-8bbae5e8fde5",
+      "userId": "d9d19406-2435-4c10-8278-29a8c7b55b29",
+      "activityId": "f53c64b3-afeb-4f66-955c-3982558e92c9",
+      "priority": 1,
+      "reason": "Você ainda não concluiu uma atividade avaliada. Comece pela atividade inicial da trilha.",
+      "expiresAt": "2026-08-22T22:14:36.627Z",
+      "generatedAt": "2026-08-15T22:14:36.705Z"
+    },
+    {
+      "id": "3c00db7c-9024-4e66-84b4-4670e6a40011",
+      "userId": "fb5454bc-7bd7-41c4-b9b3-5c5768b1d009",
+      "activityId": "f53c64b3-afeb-4f66-955c-3982558e92c9",
+      "priority": 1,
+      "reason": "Você ainda não concluiu uma atividade avaliada. Comece pela atividade inicial da trilha.",
+      "expiresAt": "2026-08-21T17:18:57.275Z",
+      "generatedAt": "2026-08-14T17:18:57.316Z"
+    }
+  ],
+  "activityColumns": [
+    "id",
+    "courseId",
+    "unitId",
+    "lessonId",
+    "title",
+    "description",
+    "category",
+    "difficulty",
+    "estimatedMinutes",
+    "thumbnail",
+    "isActive",
+    "createdAt",
+    "updatedAt"
+  ]
+}

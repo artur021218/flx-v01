@@ -1,0 +1,51 @@
+name: mobile
+description: "A new Flutter project"
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.11.5
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+  flutter_riverpod: ^2.6.1
+  go_router: ^16.0.0
+  dio: ^5.9.0
+  flutter_secure_storage: ^9.2.4
+  logger: ^2.6.1
+  path_provider: ^2.1.6
+  freezed_annotation: ^3.1.0
+  json_annotation: ^4.9.0
+  just_audio: ^0.10.4
+  shared_preferences: ^2.5.5
+  record: ^6.1.1
+  speech_to_text: ^7.4.0
+  google_fonts: ^6.2.1
+  web: ^1.1.1
+  flutter_timezone: 5.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^6.0.0
+  build_runner: ^2.7.1
+  freezed: ^3.2.0
+  json_serializable: ^6.11.1
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/images/avatars/
+
+  # Copia do shader oficial do Flutter SDK (packages/flutter/lib/src/material/
+  # shaders/ink_sparkle.frag). Sem ela, o splash InkSparkle do Material 3
+  # lança "Asset 'shaders/ink_sparkle.frag' not found" em widget tests.
+  # ponytail: manter sincronizada com a versão do SDK em upgrade de Flutter.
+  shaders:
+    - shaders/ink_sparkle.frag

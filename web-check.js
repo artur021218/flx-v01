@@ -1,0 +1,1 @@
+const http = require('http'); http.get({ host: '127.0.0.1', port: 60521, path: '/' }, (r) => { let d = ''; r.on('data', c => d += c); r.on('end', () => { console.log('HTTP:', r.statusCode); console.log(d.slice(0, 400)); }); }).on('error', e => console.error('ERR', e.message));

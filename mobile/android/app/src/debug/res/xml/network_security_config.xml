@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Configuração de segurança de rede EXCLUSIVA de builds DEBUG (vive em
+     src/debug). Permite tráfego cleartext apenas para os hosts locais usados
+     pelo POC de pronúncia (backend local na porta 3000, alcançado via
+     `adb reverse tcp:3000 tcp:3000`). Releases usam a política padrão do
+     Android e continuam bloqueando cleartext. -->
+<network-security-config>
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">localhost</domain>
+        <domain includeSubdomains="false">127.0.0.1</domain>
+        <domain includeSubdomains="false">10.0.2.2</domain>
+    </domain-config>
+</network-security-config>

@@ -1,0 +1,13 @@
+Plaintext
+# Pastas de build e dependências
+.dart_tool/
+.pub-cache/
+build/
+ios/
+android/
+web/
+macos/
+
+# Arquivos gerados automaticamente (Freezed, Build Runner, Supabase Types)
+*.g.dart
+*.freezed.dart

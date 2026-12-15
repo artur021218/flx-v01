@@ -1,0 +1,98 @@
+name: CI — Gold Path Quality Gates
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend-quality-gate:
+    name: Backend (build + typecheck + gold path)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./backend
+    timeout-minutes: 10
+    env:
+      # Variaveis minimas exigidas pelo ConfigModule (Joi required). NUNCA apontam
+      # para o Supabase real no CI publico; os testes unit/gold-path:ci rodam sem
+      # banco. O e2e real (test:gold-path completo) so roda quando o secret
+      # CI_DATABASE_URL estiver provisionado no repositorio.
+      NODE_ENV: test
+      PORT: '3000'
+      APP_NAME: FlyLang Backend
+      APP_VERSION: 0.1.0
+      API_PREFIX: api
+      DATABASE_URL: ${{ secrets.CI_DATABASE_URL || 'postgresql://dummy:dummy@localhost:5432/none' }}
+      DIRECT_URL: ${{ secrets.CI_DIRECT_URL || 'postgresql://dummy:dummy@localhost:5432/none' }}
+      JWT_SECRET: ${{ secrets.CI_JWT_SECRET || 'ci-dummy-secret-not-for-production-00000000000000000000000000' }}
+      JWT_REFRESH_SECRET: ${{ secrets.CI_JWT_REFRESH_SECRET || 'ci-dummy-refresh-secret-not-for-production-000000000000000000' }}
+      JWT_EXPIRES: 15m
+      JWT_REFRESH_EXPIRES: 7d
+      OPENAI_API_KEY: ci-dummy-key
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20 (npm cache)
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Generate Prisma Client
+        run: npx prisma generate
+
+      - name: Static typecheck
+        run: npx tsc --noEmit --pretty false
+
+      - name: Clean reproducible build
+        run: npm run build
+
+      - name: Gold Path regression (unit, deterministic)
+        run: npm run test:gold-path:ci
+
+      - name: Gold Path e2e (Supabase real — opcional, so com secret provisionado)
+        if: env.CI_DATABASE_URL != '' && env.CI_DATABASE_URL != 'postgresql://dummy:dummy@localhost:5432/none'
+        run: npm run test:gold-path
+
+  mobile-quality-gate:
+    name: Mobile (analyze + critical cycle tests)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./mobile
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Java (Android toolchain baseline)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Flutter (stable, pub cache)
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Restore dependencies
+        run: flutter pub get
+
+      - name: Static analysis
+        run: flutter analyze --no-fatal-infos
+
+      - name: Critical feedback/recommendation cycle tests
+        run: flutter test test/ux_020_060_feedback_b70_test.dart test/ux_020_060_recommendation_prepare_test.dart test/ux_020_060_feedback_data_binding_test.dart test/ux_020_060_summary_feedback_test.dart
